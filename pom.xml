@@ -14,7 +14,7 @@
         <main.class>pt.fcul.pes.App</main.class>
         <!-- Regra de qualidade: baixar este valor exige justificação no PR -->
         <jacoco.minimum>0.80</jacoco.minimum>
-        <errorprone.version>2.36.0</errorprone.version>
+        <errorprone.version>2.53.0</errorprone.version>
         <nullaway.version>0.12.2</nullaway.version>
     </properties>
 
