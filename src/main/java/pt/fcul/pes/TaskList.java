@@ -4,6 +4,7 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -36,6 +37,13 @@ public final class TaskList {
             }
         }
         return null;
+    }
+
+    /** Tarefas ordenadas da prioridade mais alta para a mais baixa, preservando a ordem em caso de empate. */
+    public List<Task> byPriority() {
+        return tasks.stream()
+                .sorted(Comparator.comparing(Task::priority).reversed())
+                .toList();
     }
 
     /** Tarefas cuja data limite já passou. */
