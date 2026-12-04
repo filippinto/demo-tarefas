@@ -37,6 +37,45 @@ class TaskListTest {
     }
 
     @Test
+    void defaultsPriorityToMedia() {
+        assertEquals(Priority.MEDIA, new Task("Rever PR", TODAY).priority());
+    }
+
+    @Test
+    void keepsExplicitPriority() {
+        assertEquals(Priority.ALTA, new Task("Entregar", TODAY, Priority.ALTA).priority());
+    }
+
+    @Test
+    void ordersTasksFromHighestToLowestPriority() {
+        TaskList tasks = new TaskList(DEC_4);
+        Task low = new Task("Baixa", TODAY, Priority.BAIXA);
+        Task high = new Task("Alta", TODAY, Priority.ALTA);
+        Task medium = new Task("Média", TODAY, Priority.MEDIA);
+        tasks.add(low);
+        tasks.add(high);
+        tasks.add(medium);
+
+        assertEquals(List.of(high, medium, low), tasks.byPriority());
+    }
+
+    @Test
+    void preservesInsertionOrderForEqualPriorities() {
+        TaskList tasks = new TaskList(DEC_4);
+        Task first = new Task("Primeira", TODAY, Priority.ALTA);
+        Task second = new Task("Segunda", TODAY, Priority.ALTA);
+        tasks.add(first);
+        tasks.add(second);
+
+        assertEquals(List.of(first, second), tasks.byPriority());
+    }
+
+    @Test
+    void returnsEmptyListWhenThereAreNoTasks() {
+        assertEquals(List.of(), new TaskList(DEC_4).byPriority());
+    }
+
+    @Test
     void rejectsBlankTitle() {
         assertThrows(IllegalArgumentException.class, () -> new Task("   ", TODAY));
     }
