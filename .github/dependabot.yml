@@ -1,0 +1,13 @@
+# Automatização de dependências: o Dependabot abre PRs com atualizações,
+# que passam pela mesma CI e revisão que qualquer outra alteração (guião 6).
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,5 @@
+# Finais de linha consistentes entre Windows, Linux e o contentor.
+# Sem isto, um clone em Windows pode converter os scripts para CRLF e o bash deixa de os executar.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.jar binary

@@ -1,0 +1,20 @@
+# Resultados de build (o Maven gera-os de novo)
+target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Segredos e configurações locais: nunca entram no Git
+.env
+.env.*
+*.local
+
+# Classes compiladas fora do target/
+*.class

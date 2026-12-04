@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "edit": "allow",
+    "webfetch": "ask",
+    "bash": {
+      "*": "ask",
+      "./check.sh*": "allow",
+      "./mvnw *": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git add *": "allow",
+      "git commit *": "ask",
+      "git push*": "deny",
+      "git reset --hard*": "deny",
+      "rm -rf*": "deny",
+      "sudo *": "deny"
+    }
+  }
+}

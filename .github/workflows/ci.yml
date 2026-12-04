@@ -1,0 +1,72 @@
+# Java CI do projeto gerado (guião 4): valida cada PR e cada push;
+# cada tag vX.Y.Z publica uma release com o jar.
+name: Java CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter codigo
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # o no-weakening compara com a base do PR
+
+      - name: Preparar Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Verificacoes rapidas (pre-commit)
+        run: pipx run pre-commit run --all-files --show-diff-on-failure
+
+      - name: Compilar, analisar, testar e medir cobertura
+        run: ./check.sh
+
+      - name: Nao enfraquecer testes nem regras
+        if: github.event_name == 'pull_request'
+        run: ./no-weakening.sh "origin/${{ github.base_ref }}"
+
+      - name: Guardar relatorios (tambem quando falha)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios
+          if-no-files-found: ignore
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
+            target/checkstyle-result.xml
+
+  release:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # para criar a release
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Empacotar com a versao da tag (v1.2.0 -> 1.2.0)
+        run: |
+          ./mvnw -B -ntp versions:set -DnewVersion="${GITHUB_REF_NAME#v}" -DgenerateBackupPoms=false
+          ./mvnw -B -ntp package -DskipTests
+      - name: Publicar a release com o jar
+        run: gh release create "$GITHUB_REF_NAME" target/*.jar --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

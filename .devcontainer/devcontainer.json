@@ -1,0 +1,15 @@
+{
+  "name": "demo-tarefas",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "dev",
+  "runArgs": ["--cpus=2", "--memory=4g"],
+  "mounts": ["source=demo-tarefas-m2,target=/home/dev/.m2,type=volume"],
+  "postCreateCommand": "pre-commit install",
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack"]
+    }
+  }
+}
