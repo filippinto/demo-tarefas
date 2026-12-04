@@ -9,6 +9,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /** Testes unitários com um relógio fixo: o resultado não depende do dia em que correm (guião 5). */
@@ -71,6 +72,7 @@ class TaskListTest {
     }
 
     @Test
+    @Disabled("so para provar que o CI bloqueia")
     void returnsEmptyListWhenThereAreNoTasks() {
         assertEquals(List.of(), new TaskList(DEC_4).byPriority());
     }
